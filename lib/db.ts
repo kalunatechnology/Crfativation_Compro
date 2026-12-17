@@ -248,6 +248,50 @@ function init(db: Database.Database) {
       db.prepare("INSERT INTO craftivation_seed_migrations (key) VALUES (?)").run(portfolioVisibleKey);
     })();
   }
+
+  // Migrasi tambahan portofolio baru 2026: Safari Signature Private Gathering & ANTAM Exhibition Booth
+  const safariAntamMigrationKey = "portfolio-safari-antam-2026-v1";
+  const safariAntamMigrationApplied = db
+    .prepare("SELECT key FROM craftivation_seed_migrations WHERE key = ?")
+    .get(safariAntamMigrationKey);
+  if (!safariAntamMigrationApplied) {
+    db.transaction(() => {
+      const upsert = db.prepare(
+        `INSERT INTO projects (slug, number, title, client, description, image, image_alt, href, sort_order, is_active, visible, type, location, images)
+         VALUES (@slug, @number, @title, @client, @description, @image, @imageAlt, @href, @sortOrder, @isActive, @visible, @type, @location, @images)
+         ON CONFLICT(slug) DO UPDATE SET
+           number=excluded.number,
+           title=excluded.title,
+           client=excluded.client,
+           description=excluded.description,
+           image=excluded.image,
+           image_alt=excluded.image_alt,
+           href=excluded.href,
+           sort_order=excluded.sort_order,
+           is_active=excluded.is_active,
+           visible=excluded.visible,
+           type=excluded.type,
+           location=excluded.location,
+           images=excluded.images`
+      );
+      const targetSlugs = new Set([
+        "safari-signature-private-gathering",
+        "antam-exhibition-booth",
+      ]);
+      for (const p of dummyProjects) {
+        if (!targetSlugs.has(p.slug)) continue;
+        upsert.run({
+          ...p,
+          type: p.type ?? "",
+          location: p.location ?? "",
+          isActive: p.isActive ? 1 : 0,
+          visible: p.visible ? 1 : 0,
+          images: JSON.stringify(p.images ?? []),
+        });
+      }
+      db.prepare("INSERT INTO craftivation_seed_migrations (key) VALUES (?)").run(safariAntamMigrationKey);
+    })();
+  }
 }
 
 export function getDb(): Database.Database {

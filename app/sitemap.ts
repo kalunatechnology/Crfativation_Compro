@@ -1,8 +1,18 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, SITE_LAST_MODIFIED, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { dummyProjects } from "@/data/dummy";
 
 const LAST_MODIFIED = new Date(SITE_LAST_MODIFIED);
 const OG_IMAGE = `${SITE_URL}${DEFAULT_OG_IMAGE.url}`;
+const PORTFOLIO_IMAGES = Array.from(
+  new Set([
+    OG_IMAGE,
+    ...dummyProjects
+      .filter((p) => p.isActive && p.visible)
+      .flatMap((p) => [p.image, ...(p.images ?? [])])
+      .map((img) => `${SITE_URL}${img}`),
+  ])
+);
 
 /**
  * Sitemap berisi 5 halaman utama (kandidat sitelink). Prioritas mencerminkan
@@ -22,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.9,
-      images: [OG_IMAGE],
+      images: PORTFOLIO_IMAGES,
     },
     {
       url: `${SITE_URL}/approach`,

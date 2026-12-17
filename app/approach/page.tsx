@@ -5,7 +5,9 @@ import ApproachJourney from "@/components/ApproachJourney";
 import ApproachServicesSection from "@/components/ApproachServicesSection";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
-import { buildPageMetadata, buildPageGraph } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Pendekatan Kerja",
@@ -16,13 +18,34 @@ export const metadata: Metadata = buildPageMetadata({
     "Kenali. Kreasi. Implikasi — alur kerja terstruktur Craftivation untuk menghadirkan booth pameran berdaya pikat tinggi.",
 });
 
-const pageGraph = buildPageGraph({
-  path: "/approach",
-  name: "Pendekatan Kerja | Craftivation Exhibition Contractor",
+const approachHowToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": `${SITE_URL}/approach#methodology`,
+  name: "Pendekatan Kerja Craftivation: Kenali, Kreasi, Implikasi",
   description:
-    "Metodologi Kenali, Kreasi, dan Implikasi Craftivation untuk booth Modular, Versatile, dan Enterprise.",
-  breadcrumbs: [{ name: "Pendekatan Kerja", path: "/approach" }],
-});
+    "Alur kerja terstruktur Craftivation dari konsultasi kebutuhan brand, desain 3D dan fabrikasi presisi, hingga instalasi booth pameran di venue.",
+  step: [
+    {
+      "@type": "HowToStep",
+      position: 1,
+      name: "Kenali",
+      text: "Sesi konsultasi mendalam dan observasi venue untuk menyelaraskan kebutuhan brand dengan solusi teknis booth pameran.",
+    },
+    {
+      "@type": "HowToStep",
+      position: 2,
+      name: "Kreasi",
+      text: "Perancangan desain 3D hingga fabrikasi material presisi tinggi di workshop produksi untuk paket Modular, Versatile, maupun Enterprise.",
+    },
+    {
+      "@type": "HowToStep",
+      position: 3,
+      name: "Implikasi",
+      text: "Instalasi booth yang ringkas, tepat waktu, serta evaluasi performa pasca acara untuk memastikan hasil terbaik bagi brand.",
+    },
+  ],
+};
 
 /**
  * Dedicated approach.svg page. The Hub on homepage stays unchanged.
@@ -32,12 +55,15 @@ const pageGraph = buildPageGraph({
 export default function ApproachPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(pageGraph).replace(/</g, "\\u003c"),
-        }}
+      <SectionPageJsonLd
+        id="approach-page-schema"
+        path="/approach"
+        type="WebPage"
+        name="Pendekatan Kerja | Craftivation"
+        description="Pelajari metodologi Kenali, Kreasi, dan Implikasi Craftivation dalam merancang booth Modular, Versatile, hingga Enterprise berstandar tinggi."
+        breadcrumbs={[{ name: "Pendekatan Kerja", path: "/approach" }]}
       />
+      <JsonLd id="approach-methodology-schema" data={approachHowToSchema} />
       <HomepageMotion />
       <HomepageNavbar variant="approach" />
       <main className="homepage approachPage">

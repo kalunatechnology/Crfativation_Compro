@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useContactModal } from "@/components/ContactModal";
+import { SITE_NAVIGATION_ITEMS } from "@/lib/seo";
 
-const navItems = [
-  { label: "Portofolio Proyek", href: "/projects" },
-  { label: "Pendekatan Kerja", href: "/approach" },
-  { label: "Tentang Kami", href: "/about" },
-];
+const navItems = SITE_NAVIGATION_ITEMS.filter((item) => item.href !== "/contact");
+const contactNavItem =
+  SITE_NAVIGATION_ITEMS.find((item) => item.href === "/contact") ?? {
+    name: "Hubungi Kami",
+    href: "/contact",
+  };
 
 /**
  * Navbar Tailwind khusus Homepage Craftivation.
@@ -19,7 +21,6 @@ const navItems = [
 export default function HomepageNavbar({ variant = "home" }: { variant?: "home" | "about" | "approach" | "projects" | "contact" }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { openModal } = useContactModal();
 
   useEffect(() => {
     const updateNavbar = () => setScrolled(window.scrollY > 20);
@@ -43,12 +44,6 @@ export default function HomepageNavbar({ variant = "home" }: { variant?: "home" 
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const navHref = (href: string) => variant !== "home" && href.startsWith("#") && href !== "#contact" ? "/" + href : href;
-  const logoHref = variant === "home" ? "#hero" : "/";
-  const openContact = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    openModal();
-  };
 
   return (
     <header
@@ -63,10 +58,10 @@ export default function HomepageNavbar({ variant = "home" }: { variant?: "home" 
       }`}
     >
       <div className="mx-auto flex h-[70px] w-full max-w-[1600px] items-center justify-between gap-6 px-[clamp(20px,3.4722vw,50px)]">
-        <a
-          href={logoHref}
+        <Link
+          href="/"
           onClick={closeMenu}
-          aria-label="Craftivation - kembali ke bagian utama"
+          aria-label="Craftivation - kembali ke beranda"
           className="flex h-8 w-[159px] shrink-0 items-center justify-start no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         >
           <Image
@@ -79,7 +74,7 @@ export default function HomepageNavbar({ variant = "home" }: { variant?: "home" 
               scrolled || variant === "projects" || variant === "contact" ? "filter-none" : "brightness-0 invert"
             }`}
           />
-        </a>
+        </Link>
 
         {/* Desktop: elemen dan jarak tidak berubah saat background berganti. */}
         <nav
@@ -87,26 +82,26 @@ export default function HomepageNavbar({ variant = "home" }: { variant?: "home" 
           aria-label="Navigasi utama"
         >
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
-              href={navHref(item.href)}
+              href={item.href}
               aria-current={((variant === "about" && item.href === "/about") || (variant === "approach" && item.href === "/approach") || (variant === "projects" && item.href === "/projects")) ? "page" : undefined}
               className="font-[family-name:var(--font-arsenal)] text-[18px] font-normal leading-[1.2] text-inherit no-underline transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transition-none"
             >
-              {item.label}
-            </a>
+              {item.name}
+            </Link>
           ))}
-          <a
-            href="/contact"
-            onClick={openContact}
+          <Link
+            href={contactNavItem.href}
+            aria-current={variant === "contact" ? "page" : undefined}
             className={`font-[family-name:var(--font-arsenal)] inline-flex h-[42px] px-5 items-center justify-center border border-current bg-transparent text-center text-[18px] font-normal leading-[1.2] text-inherit cursor-pointer no-underline transition-[background-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current motion-reduce:transition-none ${
               scrolled
                 ? "hover:bg-[#181818] hover:text-white"
                 : "hover:bg-white/15"
             }`}
           >
-            Hubungi Kami
-          </a>
+            {contactNavItem.name}
+          </Link>
         </nav>
 
         {/* Mobile: tombol tiga garis berubah menjadi X saat menu dibuka. */}
@@ -152,29 +147,26 @@ export default function HomepageNavbar({ variant = "home" }: { variant?: "home" 
         }`}
       >
         {navItems.map((item) => (
-          <a
+          <Link
             key={item.href}
-            href={navHref(item.href)}
+            href={item.href}
             aria-current={((variant === "about" && item.href === "/about") || (variant === "approach" && item.href === "/approach") || (variant === "projects" && item.href === "/projects")) ? "page" : undefined}
             onClick={closeMenu}
             tabIndex={menuOpen ? 0 : -1}
             className="font-[family-name:var(--font-arsenal)] flex min-h-[48px] items-center text-[18px] font-normal text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
           >
-            {item.label}
-          </a>
+            {item.name}
+          </Link>
         ))}
-        <a
-          href="/contact"
-          onClick={(e) => {
-            e.preventDefault();
-            closeMenu();
-            openModal();
-          }}
+        <Link
+          href={contactNavItem.href}
+          aria-current={variant === "contact" ? "page" : undefined}
+          onClick={closeMenu}
           tabIndex={menuOpen ? 0 : -1}
           className="font-[family-name:var(--font-arsenal)] mt-3 flex h-11 min-h-11 w-full items-center justify-center border border-current bg-transparent text-[18px] font-normal text-inherit cursor-pointer no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         >
-          Hubungi Kami
-        </a>
+          {contactNavItem.name}
+        </Link>
       </nav>
       <span className="homeScrollProgress" aria-hidden="true" />
     </header>

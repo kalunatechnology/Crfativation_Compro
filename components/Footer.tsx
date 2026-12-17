@@ -1,16 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
+import { BRAND, SITE_NAVIGATION_ITEMS } from "@/lib/seo";
 
 /**
  * Footer follows the supplied 1440 × 669 main-footer.svg artboard.
  * SVG logo stays vector-sharp; content remains selectable, accessible and
  * responsive rather than embedding a screenshot of the design.
  */
-const footerLinks = [
-  { label: "Portofolio Proyek", href: "/projects" },
-  { label: "Pendekatan Kerja", href: "/approach" },
-  { label: "Tentang Kami", href: "/about" },
-  { label: "Hubungi Kami", href: "/contact" },
-];
+const footerLinks = SITE_NAVIGATION_ITEMS;
 
 function WhatsappIcon() {
   return (
@@ -71,22 +68,22 @@ function FacebookIcon() {
 const socials = [
   {
     name: "Instagram",
-    href: "https://www.instagram.com/craftivation.io?cplk=MXVrZ3RlNDB4czN6Mw==",
+    href: BRAND.socials.instagram,
     icon: <InstagramIcon />,
   },
   {
     name: "Threads",
-    href: "https://www.threads.com/@craftivation.io?igshid=NTc4MTIwNjQ2YQ==",
+    href: BRAND.socials.threads,
     icon: <ThreadsIcon />,
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/company/craftivationio/",
+    href: BRAND.socials.linkedin,
     icon: <LinkedinIcon />,
   },
   {
     name: "Facebook",
-    href: "https://www.facebook.com/share/1A1biMXH2d/?mibextid=wwXIfr",
+    href: BRAND.socials.facebook,
     icon: <FacebookIcon />,
   },
 ];
@@ -96,7 +93,7 @@ export default function Footer() {
     <footer className="footer" aria-label="Informasi Craftivation">
       <div className="footer__inner pageShell">
         <div className="footer__brandBlock" data-home-reveal="rise">
-          <a className="footer__logoLink" href="/" aria-label="Craftivation — kembali ke beranda">
+          <Link className="footer__logoLink" href="/" aria-label="Craftivation — kembali ke beranda">
             <Image
               className="footer__logo"
               src="/assets/logo-white.svg"
@@ -105,7 +102,7 @@ export default function Footer() {
               height={77}
               sizes="(max-width: 600px) 60vw, 240px"
             />
-          </a>
+          </Link>
         </div>
 
         <div className="footer__col footer__contact" data-home-reveal="rise">
@@ -133,9 +130,9 @@ export default function Footer() {
           <ul className="footer__nav">
             {footerLinks.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="footer__navLink">
-                  {item.label}
-                </a>
+                <Link href={item.href} className="footer__navLink">
+                  {item.name}
+                </Link>
               </li>
             ))}
           </ul>
@@ -161,7 +158,7 @@ export default function Footer() {
           <div className="footer__locationGroup">
             <h2 className="footer__sectionTitle">PRODUCTION WORKSHOP</h2>
             <a
-              href="https://maps.app.goo.gl/U6FBNp487VZNdG1V8"
+              href={BRAND.workshop.hasMap}
               target="_blank"
               rel="noopener noreferrer"
               className="footer__addressLink"

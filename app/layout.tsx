@@ -12,6 +12,7 @@ import {
   rootStructuredData,
 } from "@/lib/seo";
 import { ContactModalProvider } from "@/components/ContactModal";
+import JsonLd from "@/components/seo/JsonLd";
 
 const arsenal = localFont({
   src: [
@@ -70,6 +71,11 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: "PT SINERGI MUDA ARSA (ARSALYNK)",
   category: "business",
+  manifest: "/manifest.webmanifest",
+  alternates: {
+    canonical: "/",
+    languages: { "id-ID": "/", "x-default": "/" },
+  },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
@@ -121,15 +127,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="id" className={`${arsenal.variable} ${plusJakarta.variable}`}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(rootStructuredData).replace(/</g, "\\u003c"),
-          }}
-        />
-      </head>
       <body className="antialiased">
+        <JsonLd id="root-entity-graph" data={rootStructuredData} />
         <ContactModalProvider>{children}</ContactModalProvider>
       </body>
     </html>

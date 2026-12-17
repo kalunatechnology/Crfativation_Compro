@@ -9,12 +9,17 @@ import ServicesCarouselSection from "@/components/ServicesCarouselSection";
 import AboutSection from "@/components/AboutSection";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, DEFAULT_OG_IMAGE, homeStructuredData } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  title: {
+    absolute: SITE_TITLE,
+  },
+  description: SITE_DESCRIPTION,
   alternates: {
-    canonical: SITE_URL,
-    languages: { "id-ID": SITE_URL, "x-default": SITE_URL },
+    canonical: "/",
+    languages: { "id-ID": "/", "x-default": "/" },
   },
   openGraph: {
     type: "website",
@@ -25,18 +30,19 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 /** Composed homepage; interaction stays inside its section components. */
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd id="home-webpage-schema" data={homeStructuredData} />
       <HomepageMotion />
       <HomepageNavbar />
       <main className="homepage">
@@ -45,7 +51,7 @@ export default function Home() {
         <ProcessSection />
         <PortfolioSection />
         <ServicesCarouselSection />
-        <AboutSection />
+        <AboutSection showMoreLink />
         <CTA />
       </main>
       <Footer />

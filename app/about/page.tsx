@@ -6,24 +6,16 @@ import AboutSection from "@/components/AboutSection";
 import AboutValuesSection from "@/components/AboutValuesSection";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
-import { buildPageMetadata, buildPageGraph } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Tentang Kami",
   description:
-    "Kenali Craftivation, kontraktor pameran profesional yang menghadirkan desain, fabrikasi, instalasi, dan brand experience dengan presisi.",
+    "Profil Craftivation di bawah PT Sinergi Muda Arsa: kontraktor pameran berpengalaman yang merancang, memfabrikasi, dan menginstalasi booth dengan presisi tinggi.",
   path: "/about",
   ogDescription:
     "Craftivation membangun lebih dari sekedar booth. Mewujudkan pengalaman presisi untuk brand Anda.",
-});
-
-const pageGraph = buildPageGraph({
-  path: "/about",
-  type: "AboutPage",
-  name: "Tentang Kami | Craftivation Exhibition Contractor",
-  description:
-    "Profil Craftivation, kontraktor pameran profesional di bawah PT Sinergi Muda Arsa.",
-  breadcrumbs: [{ name: "Tentang Kami", path: "/about" }],
 });
 
 /**
@@ -34,11 +26,13 @@ const pageGraph = buildPageGraph({
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(pageGraph).replace(/</g, "\\u003c"),
-        }}
+      <SectionPageJsonLd
+        id="about-page-schema"
+        path="/about"
+        type="AboutPage"
+        name="Tentang Kami | Craftivation"
+        description="Profil Craftivation sebagai kontraktor pameran terpercaya di bawah PT Sinergi Muda Arsa yang mewujudkan pengalaman tak terungkap dari sebuah brand."
+        breadcrumbs={[{ name: "Tentang Kami", path: "/about" }]}
       />
       <HomepageMotion />
       <HomepageNavbar variant="about" />

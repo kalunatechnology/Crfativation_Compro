@@ -1,32 +1,15 @@
 import type { Metadata } from "next";
+import { BRAND, SITE_URL } from "@/lib/seo/brand";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.craftivation.com";
+export { BRAND, SITE_URL };
 
-export const SITE_NAME = "Craftivation";
+export const SITE_NAME = BRAND.name;
 
-export const SITE_TITLE =
-  "Craftivation | Kontraktor Pameran, Desain & Fabrikasi Booth Exhibition";
+export const SITE_TITLE = BRAND.title;
 
-export const SITE_DESCRIPTION =
-  "Craftivation adalah kontraktor pameran profesional di Indonesia yang membantu brand merancang dan mengeksekusi booth, exhibition, dan brand activation presisi tinggi dari konsep hingga instalasi.";
+export const SITE_DESCRIPTION = BRAND.description;
 
-export const SITE_KEYWORDS = [
-  "Craftivation",
-  "Kontraktor Booth Pameran",
-  "Exhibition Contractor Indonesia",
-  "Jasa Pembuatan Booth Pameran",
-  "Booth Design and Fabrication",
-  "Stand Exhibition Jakarta",
-  "Kontraktor Pameran Bogor",
-  "Brand Activation Indonesia",
-  "Custom Booth Exhibition",
-  "Modular Booth Pameran",
-  "Event Contractor Indonesia",
-  "Fabrikasi Booth Pameran",
-  "Desain Booth 3D",
-  "Vendor Pameran Indonesia",
-];
+export const SITE_KEYWORDS = [...BRAND.knowsAbout];
 
 /**
  * 4 Pilar Navigasi Utama Craftivation (Target Sitelinks Google SERP)
@@ -64,14 +47,9 @@ export const SITE_NAVIGATION_ITEMS = [
  * Tanggal pembaruan konten situs (satu sumber untuk sitemap, dateModified JSON-LD, dll.).
  * Ubah hanya saat konten benar-benar berubah agar sinyal freshness akurat.
  */
-export const SITE_LAST_MODIFIED = "2026-10-22";
+export const SITE_LAST_MODIFIED = "2026-12-16";
 
-export const DEFAULT_OG_IMAGE = {
-  url: "/assets/hero-booth.webp",
-  width: 1200,
-  height: 630,
-  alt: "Craftivation Exhibition Contractor - Desain dan Fabrikasi Booth Pameran",
-};
+export const DEFAULT_OG_IMAGE = { ...BRAND.heroImage };
 
 const absoluteUrl = (path: string) =>
   path === "/" ? SITE_URL : `${SITE_URL}${path}`;
@@ -95,7 +73,7 @@ export function buildPageMetadata({
   ogTitle?: string;
   ogDescription?: string;
 }): Metadata {
-  const fullTitle = ogTitle ?? `${title} | Craftivation Exhibition Contractor`;
+  const fullTitle = ogTitle ?? `${title} | ${SITE_NAME}`;
   const fullDescription = ogDescription ?? description;
 
   return {
@@ -163,7 +141,7 @@ export function buildPageGraph({
   path: string;
   name: string;
   description: string;
-  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "ItemPage";
   breadcrumbs: BreadcrumbItem[];
 }) {
   const url = absoluteUrl(path);

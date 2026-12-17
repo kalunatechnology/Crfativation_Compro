@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { SERVICE_CARDS } from "@/data/servicesCards";
 import ServiceCard from "@/components/ServiceCard";
@@ -83,7 +84,15 @@ export default function ServicesCarouselSection() {
             Layanan Kami
           </h2>
 
-          <div className="flex items-center gap-2.5" aria-label="Navigasi layanan">
+          <div className="flex items-center gap-3" aria-label="Navigasi layanan">
+            <Link
+              href="/approach"
+              style={{ fontFamily: "var(--font-arsenal), serif" }}
+              className="hidden sm:inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#4B002B] no-underline transition-opacity hover:opacity-75 mr-2"
+            >
+              <span>Pendekatan Kerja</span>
+              <span aria-hidden="true">→</span>
+            </Link>
             <button
               type="button"
               onClick={() => scrollServices("left")}

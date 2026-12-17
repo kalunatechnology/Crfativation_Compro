@@ -5,7 +5,10 @@ import HomepageNavbar from "@/components/HomepageNavbar";
 import ProjectsGallery from "@/components/ProjectsGallery";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
-import { buildPageMetadata, buildPageGraph } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
+import { dummyProjects } from "@/data/dummy";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Portofolio Proyek",
@@ -15,14 +18,38 @@ export const metadata: Metadata = buildPageMetadata({
   ogDescription: "Solusi booth Craftivation untuk beragam brand terkemuka.",
 });
 
-const pageGraph = buildPageGraph({
-  path: "/projects",
-  type: "CollectionPage",
-  name: "Portofolio Proyek | Craftivation Exhibition Contractor",
+const activePortfolioSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": `${SITE_URL}/projects#portfolio-list`,
+  name: "Portofolio Proyek Craftivation",
   description:
-    "Portofolio proyek booth, exhibition, dan brand activation Craftivation.",
-  breadcrumbs: [{ name: "Portofolio Proyek", path: "/projects" }],
-});
+    "Daftar proyek desain dan fabrikasi booth pameran, stage backdrop, dan brand activation oleh Craftivation.",
+  itemListElement: dummyProjects
+    .filter((p) => p.isActive && p.visible)
+    .map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "CreativeWork",
+        "@id": `${SITE_URL}/projects#${project.slug}`,
+        name: project.title,
+        description: project.description,
+        image: `${SITE_URL}${project.image}`,
+        creator: { "@id": `${SITE_URL}/#organization` },
+        ...(project.location
+          ? {
+              contentLocation: {
+                "@type": "Place",
+                name: project.location,
+              },
+            }
+          : {}),
+        ...(project.type ? { genre: project.type } : {}),
+        ...(project.year ? { dateCreated: project.year } : {}),
+      },
+    })),
+};
 
 const expertise = [
   {
@@ -48,12 +75,15 @@ const expertise = [
 export default function ProjectsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(pageGraph).replace(/</g, "\\u003c"),
-        }}
+      <SectionPageJsonLd
+        id="projects-page-schema"
+        path="/projects"
+        type="CollectionPage"
+        name="Portofolio Proyek | Craftivation"
+        description="Eksplorasi portofolio desain dan fabrikasi booth pameran komersial, exhibition stand, dan brand activation presisi tinggi dari Craftivation."
+        breadcrumbs={[{ name: "Portofolio Proyek", path: "/projects" }]}
       />
+      <JsonLd id="projects-portfolio-list-schema" data={activePortfolioSchema} />
       <HomepageMotion />
       <HomepageNavbar variant="projects" />
       <main className="homepage projectsPage">

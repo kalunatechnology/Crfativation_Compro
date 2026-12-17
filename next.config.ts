@@ -15,6 +15,20 @@ const nextConfig: NextConfig = {
         destination: "https://www.craftivation.com/:path*",
         permanent: true,
       },
+      // Proteksi subdomain preview Vercel agar tidak pernah menyaingi domain produksi
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<subdomain>.+)\\.vercel\\.app" }],
+        destination: "https://www.craftivation.com/:path*",
+        permanent: true,
+      },
+      // Redirect alias URL umum ke 4 halaman pilar resmi
+      { source: "/portfolio", destination: "/projects", permanent: true },
+      { source: "/works", destination: "/projects", permanent: true },
+      { source: "/work", destination: "/projects", permanent: true },
+      { source: "/services", destination: "/approach", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
     ];
   },
   async headers() {

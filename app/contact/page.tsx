@@ -4,7 +4,8 @@ import HomepageNavbar from "@/components/HomepageNavbar";
 import HomepageMotion from "@/components/HomepageMotion";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
-import { buildPageMetadata, buildPageGraph } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Hubungi Kami",
@@ -15,23 +16,16 @@ export const metadata: Metadata = buildPageMetadata({
     "Konsultasikan konsep booth, exhibition stand, dan aktivasi brand Anda bersama Craftivation. Solusi fabrikasi presisi dari ide hingga instalasi.",
 });
 
-const pageGraph = buildPageGraph({
-  path: "/contact",
-  type: "ContactPage",
-  name: "Hubungi Kami | Craftivation Exhibition Contractor",
-  description:
-    "Layanan kontak dan konsultasi resmi Craftivation untuk kebutuhan desain booth pameran, fabrikasi stan komersial, dan aktivasi brand di Indonesia.",
-  breadcrumbs: [{ name: "Hubungi Kami", path: "/contact" }],
-});
-
 export default function ContactPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(pageGraph).replace(/</g, "\\u003c"),
-        }}
+      <SectionPageJsonLd
+        id="contact-page-schema"
+        path="/contact"
+        type="ContactPage"
+        name="Hubungi Kami | Craftivation"
+        description="Konsultasikan proyek booth pameran Anda bersama tim ahli Craftivation via WhatsApp +62 823-2230-8719, email, atau kunjungi kantor dan workshop kami."
+        breadcrumbs={[{ name: "Hubungi Kami", path: "/contact" }]}
       />
       <HomepageMotion />
       <HomepageNavbar variant="contact" />
