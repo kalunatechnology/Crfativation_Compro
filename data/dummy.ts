@@ -231,7 +231,7 @@ export const dummyProjects: ProjectInput[] = [
     location: "Pantai Indah Kapuk, Jakarta Utara",
     year: "2026",
     description:
-      "A seaside private gathering for Safari Signature built to move with the moment. This wasn't just a backdrop and a stage — it was an experience engineered for the open air, featuring a rotatable backdrop, a portable dock stage, and harbor-styled signage that carried the event's identity from shore to sea. We handled the full build, keeping every angle camera-ready and every element seamless from setup to sunset.",
+      "Acara private gathering tepi laut untuk Safari Signature di Pantai Indah Kapuk, Jakarta Utara, yang dirancang menyatu dengan suasana. Bukan sekadar backdrop dan panggung — melainkan pengalaman ruang terbuka yang dilengkapi backdrop putar (rotatable backdrop), panggung dermaga portabel, serta signage bergaya pelabuhan yang membawa identitas acara dari darat hingga ke laut. Kami menangani seluruh pembangunan secara menyeluruh, menjaga setiap sudut tetap siap kamera dan mulus dari persiapan hingga matahari terbenam.",
     image: "/assets/portfolio/safari-signature-1.webp",
     imageAlt: "Safari Signature Private Gathering event backdrop dan stage di Pantai Indah Kapuk Jakarta Utara",
     href: "#projects",
@@ -253,7 +253,7 @@ export const dummyProjects: ProjectInput[] = [
     location: "Fakultas Ekonomi & Bisnis UI",
     year: "2026",
     description:
-      "A booth built to draw people in and keep them engaged. This wasn't just a space to occupy, featuring a branded backdrop, activation props, event desk, dealing table, TV stand, and roll and T-banners working together as one cohesive build. We handled everything from construction to detail, creating a space where every element served the conversation and every visitor had a reason to stay.",
+      "Booth pameran untuk ANTAM di Fakultas Ekonomi & Bisnis Universitas Indonesia yang dirancang untuk menarik perhatian dan menjaga keterlibatan pengunjung. Lebih dari sekadar ruang pamer, booth ini memadukan branded backdrop, properti aktivasi, meja registrasi (event desk), meja diskusi (dealing table), TV stand, serta roll banner dan T-banner dalam satu kesatuan yang utuh. Kami menangani seluruh proses dari konstruksi hingga detail akhir, menciptakan ruang yang mendukung setiap percakapan dan membuat pengunjung betah berlama-lama.",
     image: "/assets/portfolio/antam-exhibition-1.webp",
     imageAlt: "ANTAM Exhibition Booth di Fakultas Ekonomi dan Bisnis Universitas Indonesia",
     href: "#projects",

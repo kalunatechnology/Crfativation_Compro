@@ -292,6 +292,26 @@ function init(db: Database.Database) {
       db.prepare("INSERT INTO craftivation_seed_migrations (key) VALUES (?)").run(safariAntamMigrationKey);
     })();
   }
+
+  // Perbarui deskripsi Safari Signature & ANTAM ke Bahasa Indonesia
+  const safariAntamIdKey = "portfolio-safari-antam-id-2026-v1";
+  const safariAntamIdApplied = db
+    .prepare("SELECT key FROM craftivation_seed_migrations WHERE key = ?")
+    .get(safariAntamIdKey);
+  if (!safariAntamIdApplied) {
+    db.transaction(() => {
+      const updateDesc = db.prepare("UPDATE projects SET description = ? WHERE slug = ?");
+      const targetSlugs = new Set([
+        "safari-signature-private-gathering",
+        "antam-exhibition-booth",
+      ]);
+      for (const p of dummyProjects) {
+        if (!targetSlugs.has(p.slug)) continue;
+        updateDesc.run(p.description, p.slug);
+      }
+      db.prepare("INSERT INTO craftivation_seed_migrations (key) VALUES (?)").run(safariAntamIdKey);
+    })();
+  }
 }
 
 export function getDb(): Database.Database {
